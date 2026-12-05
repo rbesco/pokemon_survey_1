@@ -36,6 +36,25 @@ function picture(name, title, imageFile, choices, answer) {
   };
 }
 
+// A question about what they think. Not scored. Choices stay in the order given.
+function opinion(name, title, choices) {
+  return {
+    name: name,
+    elements: [{
+      type: "radiogroup", name: name, title: title, isRequired: true, choices: choices
+    }]
+  };
+}
+
+// Intro page for the questions about what they think
+const OPINION_INTRO = {
+  name: "opinion_intro",
+  elements: [{
+    type: "html", name: "opinion_intro_text",
+    html: "<h3>Now some questions about what you think!</h3><p style='font-size:18px'>There aren't any right or wrong answers.</p>"
+  }]
+};
+
 // A family question with a text box. Not scored.
 function family(name, person) {
   return {
@@ -79,7 +98,13 @@ const QUIZ1 = {
     pick("q1_jigglypuff", "Which Pokémon puts everyone to sleep with its song?", ["Jigglypuff", "Snorlax", "Pikachu", "Psyduck"], "Jigglypuff"),
     pick("q1_region", "Which region is Ash from?", ["Kanto", "Johto", "Hoenn", "Sinnoh"], "Kanto"),
     picture("q1_espeon", "Who's that Pokémon?", "img/espeon.jpg", ["Espeon", "Umbreon", "Sylveon", "Glaceon"], "Espeon"),
-    picture("q1_salazzle", "Who's that Pokémon?", "img/salazzle.jpg", ["Salazzle", "Salandit", "Arbok", "Charmeleon"], "Salazzle")
+    picture("q1_salazzle", "Who's that Pokémon?", "img/salazzle.jpg", ["Salazzle", "Salandit", "Arbok", "Charmeleon"], "Salazzle"),
+    OPINION_INTRO,
+    opinion("q1_fav_pokemon", "Which of these Pokémon is your favourite?", ["Pikachu", "Eevee", "Charizard", "Lapras", "Snorlax"]),
+    opinion("q1_fav_type", "What is your favourite Pokémon type?", ["Fire", "Water", "Grass", "Electric", "Psychic", "Ghost", "Other"]),
+    opinion("q1_starter", "Which starter Pokémon would you pick?", ["Bulbasaur", "Charmander", "Squirtle"]),
+    opinion("q1_battle1", "Who would win in a battle?", ["Pikachu", "Charizard"]),
+    opinion("q1_battle2", "Who would win in a battle?", ["Snorlax", "Gyarados"])
   ]
 };
 
