@@ -47,9 +47,19 @@ function family(name, person) {
   };
 }
 
+// Intro page shown before the questions
+const INTRO = {
+  name: "intro",
+  elements: [{
+    type: "html", name: "intro_text",
+    html: "<h2>Welcome to the Pokémon Survey!</h2><p style='font-size:18px'>This will test your knowledge of Pokémon. Good luck!</p>"
+  }]
+};
+
 const QUIZ1 = {
-  title: "Pokémon Quiz 1",
+  title: "Pokémon Survey",
   pages: [
+    INTRO,
     yesno("q1_charmander", "Does Charmander evolve into Charmeleon?", "Yes"),
     yesno("q1_pikachu", "Does Pikachu evolve into Raichu?", "Yes"),
     pick("q1_magikarp", "What does Magikarp evolve into?", ["Gyarados", "Goldeen", "Seaking", "Lapras"], "Gyarados"),
@@ -70,8 +80,9 @@ const QUIZ1 = {
 };
 
 const QUIZ2 = {
-  title: "Pokémon Quiz 2",
+  title: "Pokémon Survey",
   pages: [
+    INTRO,
     yesno("q2_squirtle", "Does Squirtle evolve into Ivysaur?", "No"),
     pick("q2_horsea", "What does Horsea evolve into?", ["Seadra", "Starmie", "Golduck", "Kingler"], "Seadra"),
     yesno("q2_gengar", "Is Gengar a Fire type?", "No"),
