@@ -74,6 +74,10 @@ const QUIZ1 = {
     pick("q1_brock", "Which Pokémon belongs to Brock?", ["Onix", "Psyduck", "Bulbasaur", "Meowth"], "Onix"),
     pick("q1_masterball", "Which Poké Ball always catches a Pokémon?", ["Master Ball", "Great Ball", "Poké Ball", "Net Ball"], "Master Ball"),
     pick("q1_fake_ball", "Which of these is NOT a real Poké Ball?", ["Great Ball", "Ultra Ball", "Thunder Ball", "Master Ball"], "Thunder Ball"),
+    pick("q1_nurse_joy", "Who is the nurse at every Pokémon Center?", ["Nurse Joy", "Officer Jenny", "Misty", "Jessie"], "Nurse Joy"),
+    pick("q1_ball_colour", "What colour is the top half of a regular Poké Ball?", ["Red", "Blue", "Yellow", "Green"], "Red"),
+    pick("q1_jigglypuff", "Which Pokémon puts everyone to sleep with its song?", ["Jigglypuff", "Snorlax", "Pikachu", "Psyduck"], "Jigglypuff"),
+    pick("q1_region", "Which region is Ash from?", ["Kanto", "Johto", "Hoenn", "Sinnoh"], "Kanto"),
     picture("q1_espeon", "Who's that Pokémon?", "img/espeon.jpg", ["Espeon", "Umbreon", "Sylveon", "Glaceon"], "Espeon"),
     picture("q1_salazzle", "Who's that Pokémon?", "img/salazzle.jpg", ["Salazzle", "Salandit", "Arbok", "Charmeleon"], "Salazzle")
   ]
@@ -92,6 +96,11 @@ const QUIZ2 = {
     pick("q2_sleeper", "Which Pokémon is famous for sleeping all the time and blocking the road?", ["Snorlax", "Pikachu", "Charmander", "Geodude"], "Snorlax"),
     pick("q2_oak", "Who gives Ash his first Pokémon?", ["Professor Oak", "Brock", "Misty", "Nurse Joy"], "Professor Oak"),
     yesno("q2_ultraball", "Is an Ultra Ball better than a Great Ball?", "Yes"),
+    yesno("q2_psyduck", "Does Psyduck evolve into Golduck?", "Yes"),
+    pick("q2_gyarados_type", "What type is Gyarados?", ["Water", "Fire", "Grass", "Ghost"], "Water"),
+    pick("q2_ghost_type", "Which of these is a Ghost type?", ["Gastly", "Pidgey", "Rattata", "Machop"], "Gastly"),
+    pick("q2_meowth", "What can Team Rocket's Meowth do that most Pokémon can't?", ["Talk like a person", "Fly", "Breathe fire", "Turn invisible"], "Talk like a person"),
+    pick("q2_badge", "What does a trainer win for beating a Gym Leader?", ["A badge", "A trophy", "A Poké Ball", "A medal"], "A badge"),
     picture("q2_lapras", "Who's that Pokémon?", "img/lapras.png", ["Lapras", "Blastoise", "Seadra", "Dewgong"], "Lapras"),
     picture("q2_articuno", "Who's that Pokémon?", "img/articuno.png", ["Articuno", "Zapdos", "Moltres", "Pidgeot"], "Articuno"),
     family("q2_mama", "Mama"),
