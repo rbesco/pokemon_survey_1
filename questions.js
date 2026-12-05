@@ -23,15 +23,15 @@ function pick(name, title, choices, answer) {
   };
 }
 
-// A picture question. Replace the picture file and the choices, then add the answer.
-function picture(name, title, imageFile, choices) {
+// A picture question. Picture files are in the img folder.
+function picture(name, title, imageFile, choices, answer) {
   return {
     name: name,
     elements: [
       { type: "image", name: name + "_img", imageLink: imageFile, altText: "Pokémon picture",
-        imageFit: "contain", imageWidth: "100%", imageHeight: "auto" },
+        imageFit: "contain", imageWidth: "100%", imageHeight: "300px" },
       { type: "radiogroup", name: name, title: title, isRequired: true,
-        choices: choices, choicesOrder: "random" }
+        choices: choices, choicesOrder: "random", correctAnswer: answer }
     ]
   };
 }
@@ -64,7 +64,8 @@ const QUIZ1 = {
     pick("q1_brock", "Which Pokémon belongs to Brock?", ["Onix", "Psyduck", "Bulbasaur", "Meowth"], "Onix"),
     pick("q1_masterball", "Which Poké Ball always catches a Pokémon?", ["Master Ball", "Great Ball", "Poké Ball", "Net Ball"], "Master Ball"),
     pick("q1_fake_ball", "Which of these is NOT a real Poké Ball?", ["Great Ball", "Ultra Ball", "Thunder Ball", "Master Ball"], "Thunder Ball"),
-    picture("q1_picture", "Who's that Pokémon?", "img/picture1.svg", ["Choice A", "Choice B", "Choice C", "Choice D"])
+    picture("q1_espeon", "Who's that Pokémon?", "img/espeon.jpg", ["Espeon", "Umbreon", "Sylveon", "Glaceon"], "Espeon"),
+    picture("q1_salazzle", "Who's that Pokémon?", "img/salazzle.jpg", ["Salazzle", "Salandit", "Arbok", "Charmeleon"], "Salazzle")
   ]
 };
 
@@ -80,7 +81,8 @@ const QUIZ2 = {
     pick("q2_sleeper", "Which Pokémon is famous for sleeping all the time and blocking the road?", ["Snorlax", "Pikachu", "Charmander", "Geodude"], "Snorlax"),
     pick("q2_oak", "Who gives Ash his first Pokémon?", ["Professor Oak", "Brock", "Misty", "Nurse Joy"], "Professor Oak"),
     yesno("q2_ultraball", "Is an Ultra Ball better than a Great Ball?", "Yes"),
-    picture("q2_picture", "What type is this Pokémon?", "img/picture2.svg", ["Choice A", "Choice B", "Choice C", "Choice D"]),
+    picture("q2_lapras", "Who's that Pokémon?", "img/lapras.png", ["Lapras", "Blastoise", "Seadra", "Dewgong"], "Lapras"),
+    picture("q2_articuno", "Who's that Pokémon?", "img/articuno.png", ["Articuno", "Zapdos", "Moltres", "Pidgeot"], "Articuno"),
     family("q2_mama", "Mama"),
     family("q2_daddy", "Daddy"),
     family("q2_monty", "Monty"),
