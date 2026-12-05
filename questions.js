@@ -1,0 +1,90 @@
+// Quiz content. Edit questions here.
+// One question per page. Questions with an "answer" count toward the score.
+
+// A yes/no question
+function yesno(name, title, answer) {
+  return {
+    name: name,
+    elements: [{
+      type: "radiogroup", name: name, title: title, isRequired: true,
+      choices: ["Yes", "No"], correctAnswer: answer
+    }]
+  };
+}
+
+// A multiple-choice question. Choices are shown in random order.
+function pick(name, title, choices, answer) {
+  return {
+    name: name,
+    elements: [{
+      type: "radiogroup", name: name, title: title, isRequired: true,
+      choices: choices, choicesOrder: "random", correctAnswer: answer
+    }]
+  };
+}
+
+// A picture question. Replace the picture file and the choices, then add the answer.
+function picture(name, title, imageFile, choices) {
+  return {
+    name: name,
+    elements: [
+      { type: "image", name: name + "_img", imageLink: imageFile, altText: "Pokémon picture",
+        imageFit: "contain", imageWidth: "100%", imageHeight: "auto" },
+      { type: "radiogroup", name: name, title: title, isRequired: true,
+        choices: choices, choicesOrder: "random" }
+    ]
+  };
+}
+
+// A family question with a text box. Not scored.
+function family(name, person) {
+  return {
+    name: name,
+    elements: [{
+      type: "text", name: name, isRequired: true,
+      title: "If " + person + " was a Pokémon, what type do you think " + person + " would be?"
+    }]
+  };
+}
+
+const QUIZ1 = {
+  title: "Pokémon Quiz 1",
+  pages: [
+    yesno("q1_charmander", "Does Charmander evolve into Charmeleon?", "Yes"),
+    yesno("q1_pikachu", "Does Pikachu evolve into Raichu?", "Yes"),
+    pick("q1_magikarp", "What does Magikarp evolve into?", ["Gyarados", "Goldeen", "Seaking", "Lapras"], "Gyarados"),
+    pick("q1_pichu", "Which Pokémon evolves into Pikachu?", ["Pichu", "Plusle", "Togepi", "Meowth"], "Pichu"),
+    yesno("q1_eevee", "Does Eevee evolve into Vaporeon?", "Yes"),
+    pick("q1_squirtle_type", "What type is Squirtle?", ["Water", "Fire", "Rock", "Psychic"], "Water"),
+    pick("q1_bulbasaur_type", "What type is Bulbasaur?", ["Fire", "Water", "Grass", "Electric"], "Grass"),
+    pick("q1_geodude_type", "What type is Geodude?", ["Rock", "Water", "Grass", "Ghost"], "Rock"),
+    pick("q1_fire_type", "Which of these is a Fire type?", ["Vulpix", "Psyduck", "Oddish", "Machop"], "Vulpix"),
+    pick("q1_rocket", "Which Pokémon is always with Team Rocket?", ["Meowth", "Pikachu", "Psyduck", "Togepi"], "Meowth"),
+    pick("q1_ash_first", "What was Ash's first Pokémon?", ["Pikachu", "Charmander", "Squirtle", "Bulbasaur"], "Pikachu"),
+    pick("q1_brock", "Which Pokémon belongs to Brock?", ["Onix", "Psyduck", "Bulbasaur", "Meowth"], "Onix"),
+    pick("q1_masterball", "Which Poké Ball always catches a Pokémon?", ["Master Ball", "Great Ball", "Poké Ball", "Net Ball"], "Master Ball"),
+    pick("q1_fake_ball", "Which of these is NOT a real Poké Ball?", ["Great Ball", "Ultra Ball", "Thunder Ball", "Master Ball"], "Thunder Ball"),
+    picture("q1_picture", "Who's that Pokémon?", "img/picture1.svg", ["Choice A", "Choice B", "Choice C", "Choice D"])
+  ]
+};
+
+const QUIZ2 = {
+  title: "Pokémon Quiz 2",
+  pages: [
+    yesno("q2_squirtle", "Does Squirtle evolve into Ivysaur?", "No"),
+    pick("q2_horsea", "What does Horsea evolve into?", ["Seadra", "Starmie", "Golduck", "Kingler"], "Seadra"),
+    yesno("q2_gengar", "Is Gengar a Fire type?", "No"),
+    pick("q2_psychic_type", "Which of these is a Psychic type?", ["Abra", "Onix", "Squirtle", "Meowth"], "Abra"),
+    pick("q2_jessie", "Which Pokémon belongs to Jessie from Team Rocket?", ["Wobbuffet", "Snorlax", "Staryu", "Onix"], "Wobbuffet"),
+    pick("q2_james", "Which Pokémon belongs to James from Team Rocket?", ["Koffing", "Vulpix", "Staryu", "Bulbasaur"], "Koffing"),
+    pick("q2_sleeper", "Which Pokémon is famous for sleeping all the time and blocking the road?", ["Snorlax", "Pikachu", "Charmander", "Geodude"], "Snorlax"),
+    pick("q2_oak", "Who gives Ash his first Pokémon?", ["Professor Oak", "Brock", "Misty", "Nurse Joy"], "Professor Oak"),
+    yesno("q2_ultraball", "Is an Ultra Ball better than a Great Ball?", "Yes"),
+    picture("q2_picture", "What type is this Pokémon?", "img/picture2.svg", ["Choice A", "Choice B", "Choice C", "Choice D"]),
+    family("q2_mama", "Mama"),
+    family("q2_daddy", "Daddy"),
+    family("q2_monty", "Monty"),
+    family("q2_iris", "Iris"),
+    family("q2_arthur", "Arthur")
+  ]
+};

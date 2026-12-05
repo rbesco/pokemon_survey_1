@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Quiz</title>
+  <link rel="stylesheet" href="https://unpkg.com/survey-core@2.5.6/survey-core.min.css">
+  <style>
+    body { margin: 0; background: #f3f3f3; }
+    #status { font: 14px/1.4 sans-serif; padding: 12px 16px; max-width: 900px; margin: 0 auto; }
+    #status pre { white-space: pre-wrap; word-break: break-word; background: #fff; padding: 12px; border: 1px solid #ccc; }
+    .score { text-align: center; font: 700 28px/1.3 sans-serif; margin: 16px 0 4px; }
+    .score-note { text-align: center; font: 18px/1.4 sans-serif; margin: 0 0 16px; }
+    .home { text-align: center; font: 18px sans-serif; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <div id="surveyContainer"></div>
+  <div id="status"></div>
+
+  <script src="https://unpkg.com/survey-core@2.5.6/survey.core.min.js"></script>
+  <script src="https://unpkg.com/survey-js-ui@2.5.6/survey-js-ui.min.js"></script>
+  <script src="https://unpkg.com/datapipe-client@0.2.0/dist/datapipe-client.browser.global.js"></script>
+  <script src="questions.js"></script>
+  <script>
+    // Which quiz this site shows: 1 or 2
+    const quizNumber = 1;
+    const QUIZ = quizNumber === 2 ? QUIZ2 : QUIZ1;
+    const params = new URLSearchParams(window.location.search);
+
+    // DataPipe experiment IDs, one per quiz. Leave empty to run without saving.
+    const DATAPIPE_ID_QUIZ1 = "B57CNRG9bogN"; // pokemon_survey_1
+    const DATAPIPE_ID_QUIZ2 = "bn9CHhVUim9Y"; // pokemon_survey_2
+    const DATAPIPE_ID = quizNumber === 2 ? DATAPIPE_ID_QUIZ2 : DATAPIPE_ID_QUIZ1;
+
+    // ?debug=1 shows the data row at the end instead of saving it
+    const debug = params.get("debug") === "1";
+    const saving = DATAPIPE_ID !== "" && !debug;
+
+    // Quiz settings: one question per page, moves on after a click
+    QUIZ.showProgressBar = true;
+    QUIZ.progressBarLocation = "aboveheader";
+    QUIZ.showPrevButton = true;
+    QUIZ.autoAdvanceEnabled = true;
+    QUIZ.showQuestionNumbers = "on";
+    QUIZ.completedHtml = "<h3>All done!</h3>";
+
+    // Random respondent ID and start time
+    const respondentId = "R" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const startTime = new Date().toISOString();
+    const filename = "quiz" + quizNumber + "_" + respondentId + ".csv";
+
+    let session = null;
+    if (saving) {
+      session = DataPipe.createSession({ experiment_id: DATAPIPE_ID, filename: filename });
+    }
+
+    // One column per question, in quiz order (picture files are skipped)
+    function flatten(sender) {
+      const row = {};
+      sender.getAllQuestions().forEach(function (q) {
+        if (q.getType() === "image") return;
+        row[q.name] = q.value;
+      });
+      return row;
+    }
+
+    // Make a one-row CSV
+    function toCSV(row) {
+      const keys = Object.keys(row);
+      const quote = function (v) {
+        const s = v === undefined || v === null ? "" : String(v);
+        return '"' + s.replace(/"/g, '""') + '"';
+      };
+      return keys.map(quote).join(",") + "\n" + keys.map(function (k) { return quote(row[k]); }).join(",") + "\n";
+    }
+
+    const survey = new Survey.Model(QUIZ);
+
+    // Save progress after each page
+    survey.onCurrentPageChanging.add(function (sender, options) {
+      if (session) {
+        session.record(Object.assign({ page: options.oldCurrentPage.name }, sender.data));
+      }
+    });
+
+    survey.onComplete.add(async function (sender) {
+      const correct = sender.getCorrectAnswerCount();
+      const total = sender.getQuizQuestionCount();
+      const status = document.getElementById("status");
+
+      // Show the score
+      status.innerHTML =
+        "<p class='score'>You got " + correct + " out of " + total + "!</p>" +
+        "<p class='score-note'>" + (correct === total ? "Perfect score!" : "Great job!") + "</p>";
+
+      const row = Object.assign(
+        {
+          trial_type: "survey",
+          respondent_id: respondentId,
+          quiz: quizNumber,
+          start_time: startTime,
+          end_time: new Date().toISOString(),
+          screen_width: window.innerWidth
+        },
+        flatten(sender),
+        { score: correct, score_out_of: total }
+      );
+      const csv = toCSV(row);
+
+      if (debug) {
+        const pre = document.createElement("pre");
+        pre.textContent = csv;
+        status.appendChild(pre);
+        return;
+      }
+      if (!saving) return;
+
+      const result = await DataPipe.saveData({
+        experiment_id: DATAPIPE_ID,
+        filename: filename,
+        data: csv,
+        session: session
+      });
+      await session.close({ submitted: result.ok });
+      const note = document.createElement("p");
+      note.className = "home";
+      note.style.fontSize = "13px";
+      note.style.color = "#888";
+      note.textContent = result.ok ? "Saved." : "Not saved (code " + result.status + ").";
+      status.appendChild(note);
+    });
+
+    survey.render(document.getElementById("surveyContainer"));
+  </script>
+</body>
+</html>
